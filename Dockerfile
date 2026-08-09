@@ -27,8 +27,8 @@ RUN git clone --depth 1 https://github.com/verilator/verilator.git /tmp/verilato
     && cd /tmp/verilator \
     && autoconf \
     && ./configure --prefix=/usr/local \
-    && make -j"$(nproc)" \
+     ##&& make -j"$(nproc)" \
+    && make -j1 \
     && make install \
     && rm -rf /tmp/verilator
-
 RUN python3 -m pip install --break-system-packages --no-cache-dir cocotb pytest edalize
